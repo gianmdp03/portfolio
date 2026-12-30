@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import gianlucaPortrait from '../assets/gianluca-portrait.jpg';
 import { CAPABILITIES, PROFILE_FACTS } from '../data/portfolio';
 ---
 
@@ -28,22 +30,42 @@ import { CAPABILITIES, PROFILE_FACTS } from '../data/portfolio';
     </div>
 
     <div id="perfil" class="profile-block" data-reveal>
-      <div class="profile-copy">
-        <h2 class="cap-heading">Perfil profesional</h2>
-        <p class="profile-lead">{PROFILE_FACTS.heading}</p>
-        {PROFILE_FACTS.paragraphs.map((paragraph) => (
-          <p class="profile-body">{paragraph}</p>
-        ))}
+      <div class="profile-main">
+        <div class="profile-copy">
+          <h2 class="cap-heading">Perfil profesional</h2>
+          <p class="profile-lead">{PROFILE_FACTS.heading}</p>
+          {PROFILE_FACTS.paragraphs.map((paragraph) => (
+            <p class="profile-body">{paragraph}</p>
+          ))}
+        </div>
+
+        <dl class="profile-ledger">
+          {PROFILE_FACTS.facts.map((fact) => (
+            <div class="profile-fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <dl class="profile-ledger">
-        {PROFILE_FACTS.facts.map((fact) => (
-          <div class="profile-fact">
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <figure class="profile-portrait">
+        <div class="profile-portrait-frame">
+          <Picture
+            src={gianlucaPortrait}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[320, 460]}
+            sizes="(max-width: 56rem) min(100vw - 2rem, 19rem), 320px"
+            alt="Retrato de Gianluca Castorina, Full-Stack Engineer y cofundador de Bycode Software"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="profile-portrait-caption">
+          Gianluca Castorina · Co-Founder en <span translate="no">Bycode Software</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -146,6 +168,12 @@ import { CAPABILITIES, PROFILE_FACTS } from '../data/portfolio';
     align-items: start;
   }
 
+  .profile-main {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.25rem);
+    min-width: 0;
+  }
+
   .profile-copy {
     display: grid;
     gap: 1rem;
@@ -175,6 +203,41 @@ import { CAPABILITIES, PROFILE_FACTS } from '../data/portfolio';
     box-shadow: inset 0 1px 0 var(--specular);
     display: grid;
     gap: 1.15rem;
+  }
+
+  .profile-portrait {
+    margin: 0;
+    width: 100%;
+    max-width: 19rem;
+    display: grid;
+    gap: 0.7rem;
+    justify-self: start;
+  }
+
+  .profile-portrait-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    box-shadow:
+      inset 0 1px 0 var(--specular),
+      0 18px 40px -28px rgba(0, 0, 0, 0.55);
+  }
+
+  .profile-portrait-frame :global(picture),
+  .profile-portrait-frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .profile-portrait-caption {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    line-height: 1.45;
   }
 
   .profile-fact {
@@ -210,7 +273,12 @@ import { CAPABILITIES, PROFILE_FACTS } from '../data/portfolio';
     }
 
     .profile-block {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      grid-template-columns: minmax(0, 1.3fr) auto;
+    }
+
+    .profile-portrait {
+      width: 19rem;
+      justify-self: end;
     }
   }
 </style>
