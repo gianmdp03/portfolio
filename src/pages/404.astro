@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout
+  title="Página no encontrada — Gianluca Castorina"
+  description="La ruta solicitada no existe en el portfolio de Gianluca Castorina."
+>
+  <Header />
+  <main id="contenido" class="not-found">
+    <div class="container not-found-inner">
+      <h1 class="not-found-title">Esta página no existe.</h1>
+      <p class="not-found-copy">
+        El enlace puede estar desactualizado o contener un error tipográfico. Volvé al inicio para explorar los proyectos de Bycode Software, DoctorChart, Pointly y Bycode Studio.
+      </p>
+      <div class="action-row">
+        <a class="btn btn-primary" href={baseUrl}>
+          <span>Volver al portfolio</span>
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .not-found {
+    min-height: calc(100svh - var(--header-height));
+    display: grid;
+    align-items: center;
+    padding-block: 4rem;
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse 52% 44% at 24% 34%, var(--accent-glow), transparent 72%);
+  }
+
+  .not-found-inner {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .not-found-title {
+    font-size: var(--text-2xl);
+  }
+
+  .not-found-copy {
+    color: var(--ink-secondary);
+    font-size: var(--text-md);
+  }
+</style>

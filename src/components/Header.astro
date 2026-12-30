@@ -1,0 +1,446 @@
+---
+import { NAV_ITEMS, SITE_META } from '../data/portfolio';
+import Icon from './Icon.astro';
+
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const isHome = Astro.url.pathname === baseUrl || Astro.url.pathname === `${baseUrl}index.html`;
+const resolveAnchor = (hash: string) => (isHome ? hash : `${baseUrl}${hash}`);
+const cvHref = `${baseUrl}cv-gianluca-castorina.pdf`;
+---
+
+<header class="site-header" data-site-header data-scrolled="false">
+  <div class="container header-inner">
+    <a class="brand" href={resolveAnchor('#inicio')} aria-label="Gianluca Castorina — Inicio">
+      <span class="brand-mark" aria-hidden="true">GC</span>
+      <span class="brand-name">{SITE_META.author}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      <ul class="nav-list">
+        {NAV_ITEMS.map((item) => {
+          const targetId = item.href.replace('#', '');
+          return (
+            <li>
+              <a
+                class="nav-link"
+                href={resolveAnchor(item.href)}
+                data-nav-target={targetId}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="btn btn-tonal theme-toggle"
+        data-theme-toggle
+        aria-label="Cambiar a modo claro"
+        aria-pressed="false"
+        hidden
+      >
+        <Icon name="sun" class="icon-sun" />
+        <Icon name="moon" class="icon-moon" />
+      </button>
+
+      <a
+        class="btn btn-tonal header-cv"
+        href={cvHref}
+        download="Gianluca-Castorina-CV.pdf"
+      >
+        <span>Descargar CV</span>
+        <Icon name="download" />
+      </a>
+
+      <a
+        class="btn btn-tonal header-github"
+        href={SITE_META.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Perfil de GitHub de Gianluca Castorina"
+      >
+        <Icon name="github" />
+        <span>GitHub</span>
+      </a>
+
+      <!-- Native <details> drawer works even with JavaScript completely disabled -->
+      <details class="nav-mobile" data-mobile-nav>
+        <summary class="btn btn-tonal mobile-toggle" aria-label="Abrir o cerrar menú de navegación">
+          <Icon name="menu" class="icon-open" />
+          <Icon name="close" class="icon-close" />
+          <span class="mobile-toggle-label">Menú</span>
+        </summary>
+        <nav class="mobile-panel" aria-label="Navegación móvil">
+          <ul class="mobile-list">
+            {NAV_ITEMS.map((item) => {
+              const targetId = item.href.replace('#', '');
+              return (
+                <li>
+                  <a
+                    class="mobile-link"
+                    href={resolveAnchor(item.href)}
+                    data-nav-target={targetId}
+                  >
+                    <span>{item.label}</span>
+                    <Icon name="arrow-right" class="mobile-link-arrow" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="mobile-panel-foot">
+            <a class="btn btn-primary" href={cvHref} download="Gianluca-Castorina-CV.pdf">
+              <span>Descargar CV (PDF)</span>
+              <Icon name="download" />
+            </a>
+            <a class="btn btn-tonal" href={`mailto:${SITE_META.email}`}>
+              <Icon name="mail" />
+              <span>Escribir correo</span>
+            </a>
+            <a
+              class="btn btn-tonal"
+              href={SITE_META.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" />
+              <span>@gianmdp03</span>
+            </a>
+            <button
+              type="button"
+              class="btn btn-tonal theme-toggle-wide"
+              data-theme-toggle
+              aria-label="Cambiar a modo claro"
+              aria-pressed="false"
+              hidden
+            >
+              <Icon name="sun" class="icon-sun" />
+              <Icon name="moon" class="icon-moon" />
+              <span data-theme-label>Modo claro</span>
+            </button>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--rule);
+    transition:
+      box-shadow var(--dur-med) var(--ease-out-expo),
+      border-color var(--dur-med) ease;
+  }
+
+  @supports (backdrop-filter: blur(12px)) {
+    @media (min-width: 48rem) {
+      .site-header {
+        backdrop-filter: saturate(140%) blur(12px);
+      }
+    }
+  }
+
+  .site-header[data-scrolled="true"] {
+    box-shadow: var(--shadow-header);
+    border-bottom-color: var(--rule-strong);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: var(--header-height);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    min-width: 0;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.8125rem;
+    letter-spacing: -0.04em;
+    flex-shrink: 0;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .brand:hover .brand-mark {
+    background-color: var(--accent);
+    color: var(--btn-primary-hover-ink);
+    transform: translateY(-1px);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.875rem, 3.4vw, 1rem);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.62rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.62rem;
+    right: 0.62rem;
+    bottom: 0.35rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--active-chapter-accent);
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    transition:
+      transform var(--dur-med) var(--ease-out-expo),
+      background-color var(--dur-med) ease;
+  }
+
+  .nav-link:hover {
+    background-color: var(--surface-tint);
+    color: var(--ink);
+  }
+
+  .nav-link[aria-current="location"] {
+    color: var(--ink);
+  }
+
+  .nav-link[aria-current="location"]::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    width: 2.75rem;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  @keyframes themeIconTurn {
+    from {
+      transform: rotate(-75deg) scale(0.84);
+      opacity: 0.4;
+    }
+    to {
+      transform: rotate(0deg) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .theme-toggle.is-spinning :global(.ui-icon),
+  .theme-toggle-wide.is-spinning :global(.ui-icon) {
+    animation: themeIconTurn 320ms var(--ease-out-expo) both;
+  }
+
+  /* In dark mode show sun (switch to light); in light mode show moon (switch to dark) */
+  :global([data-theme="dark"]) .theme-toggle :global(.icon-moon),
+  :global([data-theme="dark"]) .theme-toggle-wide :global(.icon-moon) {
+    display: none;
+  }
+
+  :global([data-theme="light"]) .theme-toggle :global(.icon-sun),
+  :global([data-theme="light"]) .theme-toggle-wide :global(.icon-sun) {
+    display: none;
+  }
+
+  .header-cv,
+  .header-github {
+    display: none;
+    white-space: nowrap;
+    padding-inline: 0.95rem;
+  }
+
+  /* Native details mobile menu with @starting-style smooth entry */
+  .nav-mobile {
+    position: relative;
+  }
+
+  .mobile-toggle {
+    list-style: none;
+    padding-inline: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .mobile-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toggle :global(.icon-close) {
+    display: none;
+  }
+
+  .nav-mobile[open] .mobile-toggle :global(.icon-open) {
+    display: none;
+  }
+
+  .nav-mobile[open] .mobile-toggle :global(.icon-close) {
+    display: inline-block;
+  }
+
+  /* At ultra-narrow 320px, keep toggle crisp and compact so brand + theme + menu never overflow */
+  @media (max-width: 22.5rem) {
+    .mobile-toggle {
+      width: 2.75rem;
+      padding: 0;
+    }
+
+    .mobile-toggle-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .mobile-panel {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 1.25rem var(--gutter) 1.75rem;
+    box-shadow: 0 28px 56px -18px rgba(0, 0, 0, 0.45);
+    overscroll-behavior: contain;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--dur-med) var(--ease-out-expo),
+      transform var(--dur-med) var(--ease-out-expo);
+  }
+
+  @starting-style {
+    .nav-mobile[open] .mobile-panel {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .mobile-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.9rem;
+    padding: 0.5rem 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    transition: color var(--dur-fast) ease;
+  }
+
+  .mobile-link :global(.mobile-link-arrow) {
+    color: var(--ink-muted);
+    transition:
+      color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .mobile-link:hover,
+  .mobile-link[aria-current="location"] {
+    color: var(--active-chapter-accent);
+  }
+
+  .mobile-link:hover :global(.mobile-link-arrow),
+  .mobile-link[aria-current="location"] :global(.mobile-link-arrow) {
+    color: var(--active-chapter-accent);
+    transform: translateX(3px);
+  }
+
+  .mobile-panel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 71rem) {
+    .nav-desktop {
+      display: block;
+    }
+
+    .header-cv,
+    .header-github {
+      display: inline-flex;
+    }
+
+    .nav-mobile {
+      display: none;
+    }
+  }
+</style>

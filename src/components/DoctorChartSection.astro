@@ -1,0 +1,523 @@
+---
+import { Picture } from 'astro:assets';
+import doctorchartClinical from '../assets/captures/doctorchart-clinical.png';
+import doctorchartTurnos from '../assets/captures/doctorchart-turnos.png';
+import doctorchartMobile from '../assets/captures/doctorchart-mobile.png';
+import { DOCTORCHART_CASE } from '../data/portfolio';
+import Icon from './Icon.astro';
+
+const layerRoles = ['Interfaz', 'Borde', 'Dominio', 'Persistencia'] as const;
+---
+
+<section id={DOCTORCHART_CASE.id} class="section-band chapter-dc">
+  <div class="container">
+    <div class="dc-top" data-reveal>
+      <div class="dc-intro">
+        <div class="dc-heading-row">
+          <h2 class="dc-title" translate="no">{DOCTORCHART_CASE.name}</h2>
+          <p class="dc-category">{DOCTORCHART_CASE.category}</p>
+        </div>
+
+        <p class="dc-headline">{DOCTORCHART_CASE.headline}</p>
+
+        <div class="dc-narrative">
+          <div>
+            <h3>Problema</h3>
+            <p>{DOCTORCHART_CASE.problem}</p>
+          </div>
+          <div>
+            <h3>Producto</h3>
+            <p>{DOCTORCHART_CASE.solution}</p>
+          </div>
+        </div>
+
+        <p class="dc-stack tech-mono" translate="no">
+          {DOCTORCHART_CASE.stack.join(' · ')}
+        </p>
+
+        <div class="action-row dc-actions">
+          {DOCTORCHART_CASE.links.map((link) => (
+            <a
+              class={link.kind === 'primary' ? 'btn btn-dc-primary' : 'btn btn-tonal'}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{link.label}</span>
+              <Icon name="arrow-up-right" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="dc-media-col">
+        <figure class="capture-figure scroll-unveil">
+          <button
+            type="button"
+            class="capture-trigger"
+            data-specimen-trigger
+            data-specimen-title="DoctorChart — Ficha clínica, curvas OMS 2006 y vacunación"
+            data-specimen-caption="Vistas clínicas reales con paciente demostrativo: seguimiento antropométrico basado en referencias OMS 2006 y estado por dosis del calendario nacional de vacunación."
+            aria-label="Ampliar captura de vistas clínicas de DoctorChart"
+          >
+            <div class="capture-frame scroll-aperture">
+              <Picture
+                src={doctorchartClinical}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[640, 960, 1440]}
+                sizes="(max-width: 64rem) 100vw, 54vw"
+                alt="Captura real de DoctorChart mostrando curvas de crecimiento pediátrico OMS 2006 y calendario nacional de vacunación con datos de paciente demo"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="capture-zoom-cue" aria-hidden="true">
+                <Icon name="expand" />
+                <span>Ampliar</span>
+              </span>
+            </div>
+          </button>
+          <figcaption class="capture-caption">
+            Vistas clínicas reales con paciente demostrativo: seguimiento antropométrico OMS 2006 y estado por dosis de vacunación.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Precision geometric architecture schematic with vector signal connectors -->
+    <figure class="dc-diagram" data-reveal>
+      <div
+        class="diagram-track"
+        role="img"
+        aria-label="Flujo arquitectónico de DoctorChart: Cliente Web Angular 22 hacia API Gateway Go 1.27, Core Clínico en Go y almacenamiento aislado en PostgreSQL RLS, motor PDF UTF-8 y almacenamiento privado"
+      >
+        {DOCTORCHART_CASE.architectureNodes.map((node, index) => (
+          <>
+            <div class="diagram-node">
+              <span class="diagram-layer">{layerRoles[index] ?? 'Capa'}</span>
+              <span class="diagram-label">{node.label}</span>
+              <span class="diagram-tech tech-mono" translate="no">{node.tech}</span>
+            </div>
+            {index < DOCTORCHART_CASE.architectureNodes.length - 1 && (
+              <span class="diagram-connector" aria-hidden="true">
+                <svg class="connector-svg" width="32" height="16" viewBox="0 0 32 16" fill="none">
+                  <path
+                    class="connector-base"
+                    d="M2 8h24"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    class="connector-pulse"
+                    d="M2 8h24"
+                    stroke="var(--dc-accent)"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-dasharray="5 19"
+                  />
+                  <path
+                    d="m22 4 5 4-5 4"
+                    stroke="var(--dc-accent)"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            )}
+          </>
+        ))}
+      </div>
+      <figcaption class="capture-caption diagram-caption">
+        Flujo de datos verificado: la frontera multi-tenant y por especialidad se aplica en <span translate="no">PostgreSQL RLS</span> con roles restringidos.
+      </figcaption>
+    </figure>
+
+    <div class="dc-decisions">
+      <h3 class="dc-subhead" data-reveal>Decisiones clave de ingeniería</h3>
+      <div class="decisions-grid">
+        {DOCTORCHART_CASE.decisions.map((decision, idx) => (
+          <article class="rule-card decision-item" data-reveal style={`--stagger: ${idx}`}>
+            <h4>{decision.title}</h4>
+            <p>{decision.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Integrated TurnosMédicos public booking portal + hardware-framed mobile capture -->
+    <div class="turnos-spread" data-reveal>
+      <div class="turnos-copy">
+        <h3 class="turnos-title">{DOCTORCHART_CASE.bookingPortal.name}</h3>
+        <p class="turnos-desc">{DOCTORCHART_CASE.bookingPortal.summary}</p>
+        <div class="action-row">
+          <a
+            class="btn btn-tonal"
+            href={DOCTORCHART_CASE.bookingPortal.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{DOCTORCHART_CASE.bookingPortal.linkLabel}</span>
+            <Icon name="arrow-up-right" />
+          </a>
+        </div>
+      </div>
+
+      <div class="turnos-visuals">
+        <figure class="capture-figure turnos-desktop">
+          <button
+            type="button"
+            class="capture-trigger"
+            data-specimen-trigger
+            data-specimen-title="TurnosMédicos por DoctorChart — Portal público"
+            data-specimen-caption="Portal público turnosmedicos.bycode.com.ar: búsqueda por modalidad presencial o teleconsulta, especialidad y localidad, sin cuenta ni exposición clínica."
+            aria-label="Ampliar captura del portal público TurnosMédicos"
+          >
+            <div class="capture-frame">
+              <Picture
+                src={doctorchartTurnos}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[560, 960, 1280]}
+                sizes="(max-width: 56rem) 100vw, 44vw"
+                alt="Captura real del portal público TurnosMédicos por DoctorChart con filtros por modalidad presencial o teleconsulta, especialidad y localidad"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="capture-zoom-cue" aria-hidden="true">
+                <Icon name="expand" />
+                <span>Ampliar</span>
+              </span>
+            </div>
+          </button>
+          <figcaption class="capture-caption">
+            Portal público <span translate="no">turnosmedicos.bycode.com.ar</span> — reserva y consulta de turnos sin cuenta ni exposición clínica.
+          </figcaption>
+        </figure>
+
+        <figure class="capture-figure turnos-mobile scroll-device-depth">
+          <button
+            type="button"
+            class="capture-trigger device-trigger"
+            data-specimen-trigger
+            data-specimen-title="DoctorChart — Vista móvil (390 px)"
+            data-specimen-caption="Experiencia responsiva real de DoctorChart en 390 px con acceso directo al portal público de TurnosMédicos."
+            aria-label="Ampliar captura móvil de DoctorChart"
+          >
+            <div class="capture-frame device-frame mobile-shot">
+              <Picture
+                src={doctorchartMobile}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[320, 480]}
+                sizes="(max-width: 44rem) 72vw, 220px"
+                alt="Vista móvil real de DoctorChart adaptada a pantalla de 390px"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </button>
+          <figcaption class="capture-caption">
+            DoctorChart en móvil (390 px) — acceso directo a TurnosMédicos.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chapter-dc {
+    background-color: var(--dc-bg);
+    background-image:
+      radial-gradient(ellipse 58% 42% at 82% 18%, var(--dc-glow), transparent 72%),
+      radial-gradient(ellipse 46% 36% at 15% 78%, var(--dc-glow), transparent 74%);
+    color: var(--ink);
+  }
+
+  .dc-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.25rem, 4.5vw, 4rem);
+    align-items: start;
+  }
+
+  .dc-intro {
+    min-width: 0;
+  }
+
+  .dc-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .dc-title {
+    font-size: var(--text-2xl);
+    color: var(--ink);
+  }
+
+  .dc-category {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--dc-accent);
+  }
+
+  .dc-headline {
+    margin-top: 1.15rem;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    max-width: 40ch;
+  }
+
+  .dc-narrative {
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .dc-narrative h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--dc-accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .dc-narrative p {
+    font-size: var(--text-base);
+    color: var(--ink-secondary);
+    line-height: 1.62;
+  }
+
+  .dc-stack {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+    max-width: none;
+  }
+
+  .dc-actions {
+    margin-top: 1.5rem;
+  }
+
+  .dc-media-col {
+    display: grid;
+    gap: 1.75rem;
+    min-width: 0;
+  }
+
+  /* Precision schematic canvas */
+  .dc-diagram {
+    margin: clamp(2.5rem, 4.5vw, 3.5rem) 0 0;
+    padding: clamp(1.25rem, 2.8vw, 1.75rem);
+    border-radius: var(--radius-md);
+    background-color: var(--dc-surface);
+    background-image: radial-gradient(circle at 1px 1px, var(--rule) 1px, transparent 0);
+    background-size: 20px 20px;
+    box-shadow: inset 0 1px 0 var(--specular);
+  }
+
+  .diagram-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .diagram-node {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--dc-node-bg);
+    box-shadow: inset 0 1px 0 var(--specular);
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    transition:
+      background-color var(--dur-fast) ease,
+      transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .diagram-node:hover {
+      background-color: var(--dc-node-hover);
+      transform: translateY(-2px);
+    }
+  }
+
+  .diagram-layer {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  .diagram-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.975rem;
+    color: var(--ink);
+  }
+
+  .diagram-tech {
+    color: var(--dc-accent);
+    overflow-wrap: anywhere;
+  }
+
+  .diagram-connector {
+    display: grid;
+    place-items: center;
+    color: var(--rule-strong);
+    padding-block: 0.15rem;
+  }
+
+  .connector-svg {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes dcSignalFlow {
+      from {
+        stroke-dashoffset: 24;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .connector-pulse {
+      animation: dcSignalFlow 2.2s linear infinite;
+    }
+  }
+
+  .diagram-caption {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .dc-decisions {
+    margin-top: clamp(3rem, 5.5vw, 4.75rem);
+  }
+
+  .dc-subhead {
+    font-size: var(--text-xl);
+    color: var(--ink);
+    margin-bottom: 1.75rem;
+  }
+
+  .decisions-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem 2.25rem;
+  }
+
+  .decision-item {
+    --rule-accent: var(--dc-accent);
+  }
+
+  .decision-item h4 {
+    font-size: 1.125rem;
+    line-height: 1.28;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .decision-item:hover h4 {
+    color: var(--dc-accent);
+  }
+
+  .decision-item p {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    line-height: 1.62;
+  }
+
+  .turnos-spread {
+    margin-top: clamp(3rem, 5.5vw, 4.75rem);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .turnos-copy {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .turnos-title {
+    font-size: var(--text-xl);
+    color: var(--ink);
+  }
+
+  .turnos-desc {
+    color: var(--ink-secondary);
+    line-height: 1.62;
+  }
+
+  .turnos-visuals {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    min-width: 0;
+  }
+
+  .device-trigger {
+    border-radius: var(--radius-device);
+  }
+
+  .turnos-mobile .mobile-shot {
+    max-width: 15.5rem;
+  }
+
+  @media (min-width: 46rem) {
+    .decisions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .diagram-track {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+
+    .diagram-connector {
+      padding-block: 0;
+    }
+
+    .connector-svg {
+      transform: none;
+    }
+
+    .turnos-visuals {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.65fr);
+      gap: 1.75rem;
+    }
+
+    .turnos-mobile .mobile-shot {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .dc-top {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+
+    .turnos-spread {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 3rem;
+    }
+  }
+</style>

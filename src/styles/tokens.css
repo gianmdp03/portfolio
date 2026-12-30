@@ -1,0 +1,243 @@
+/* Self-hosted variable WOFF2 fonts (resolved via Vite/Astro for base-path safety) */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.65vw, 1.55rem);
+  --text-xl: clamp(1.65rem, 1.3rem + 1.5vw, 2.35rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.1vw, 3.1rem);
+  --text-display: clamp(2.3rem, 1.55rem + 3vw, 4.15rem);
+
+  /* Unified Dark Palette (Default — 100% Dark across every section) */
+  --bg: #0e1014;
+  --bg-alt: #13161c;
+  --surface: #181c24;
+  --surface-elevated: #1e232d;
+  --surface-tint: rgba(243, 241, 236, 0.08);
+  --surface-tint-hover: rgba(243, 241, 236, 0.14);
+  --surface-tint-active: rgba(243, 241, 236, 0.19);
+  --header-bg: rgba(14, 16, 20, 0.82);
+
+  --ink: #f3f1ec;
+  --ink-secondary: #bcbab3;
+  --ink-muted: #96958f;
+  --rule: rgba(243, 241, 236, 0.11);
+  --rule-strong: rgba(243, 241, 236, 0.2);
+  --specular: rgba(255, 255, 255, 0.09);
+
+  /* Primary Portfolio Accent — Luminous Copper */
+  --accent: #f07d56;
+  --accent-hover: #f59573;
+  --accent-tint: rgba(240, 125, 86, 0.13);
+  --accent-glow: rgba(240, 125, 86, 0.11);
+  --btn-primary-bg: #f3f1ec;
+  --btn-primary-ink: #0e1014;
+  --btn-primary-hover-bg: #f07d56;
+  --btn-primary-hover-ink: #0e1014;
+  --selection-bg: #f07d56;
+  --selection-ink: #0e1014;
+
+  /* Product Chapter Accents (Strictly within Dark Polarity) */
+  --dc-bg: #0c1316;
+  --dc-surface: #121c20;
+  --dc-surface-hover: #17252a;
+  --dc-accent: #5fe0c1;
+  --dc-accent-hover: #79ebd0;
+  --dc-glow: rgba(95, 224, 193, 0.1);
+  --dc-btn-bg: #5fe0c1;
+  --dc-btn-ink: #071e19;
+  --dc-node-bg: rgba(95, 224, 193, 0.075);
+  --dc-node-hover: rgba(95, 224, 193, 0.14);
+
+  --pointly-bg: #10141d;
+  --pointly-surface: #171e2c;
+  --pointly-plate: rgba(109, 168, 255, 0.055);
+  --pointly-accent: #6da8ff;
+  --pointly-glow: rgba(109, 168, 255, 0.11);
+  --pointly-btn-bg: #2563eb;
+  --pointly-btn-hover: #3b82f6;
+  --pointly-btn-ink: #ffffff;
+
+  --studio-bg: #14161b;
+  --studio-surface: #1c1f27;
+  --studio-glow: rgba(240, 125, 86, 0.09);
+
+  /* Active Chapter Signal (updated subtly on scroll-spy) */
+  --active-chapter-accent: var(--accent);
+
+  /* Architectural Depth, Frames & Device Chassis */
+  --shadow-frame: 0 32px 72px -26px rgba(0, 0, 0, 0.72), 0 10px 24px -12px rgba(0, 0, 0, 0.48);
+  --shadow-frame-hover: 0 40px 84px -24px rgba(0, 0, 0, 0.8), 0 14px 28px -12px rgba(0, 0, 0, 0.54);
+  --shadow-header: 0 12px 32px -18px rgba(0, 0, 0, 0.65);
+  --frame-bg: #0b0d11;
+  --device-chassis: #1a1f28;
+  --device-rim: rgba(243, 241, 236, 0.14);
+  --backdrop-scrim: rgba(7, 9, 12, 0.86);
+  --scrollbar-thumb: rgba(243, 241, 236, 0.28);
+
+  /* Layout & Spacing Rhythm */
+  --container-max: 78rem;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --section-space: clamp(4.5rem, 8.5vw, 8rem);
+  --header-height: 4.5rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-device: 26px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --dur-instant: 130ms;
+  --dur-fast: 180ms;
+  --dur-med: 340ms;
+  --dur-slow: 620ms;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-header: 40;
+  --z-skip: 100;
+}
+
+/* Unified Light Palette (100% Light across every single section when toggled) */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f2eb;
+  --bg-alt: #ece8df;
+  --surface: #e4dfd4;
+  --surface-elevated: #ede9e0;
+  --surface-tint: rgba(17, 19, 23, 0.055);
+  --surface-tint-hover: rgba(17, 19, 23, 0.11);
+  --surface-tint-active: rgba(17, 19, 23, 0.16);
+  --header-bg: rgba(245, 242, 235, 0.84);
+
+  --ink: #111317;
+  --ink-secondary: #3b3f48;
+  --ink-muted: #565b66;
+  --rule: rgba(17, 19, 23, 0.12);
+  --rule-strong: rgba(17, 19, 23, 0.22);
+  --specular: rgba(255, 255, 255, 0.72);
+
+  /* Primary Portfolio Accent — Architectural Terracotta Copper */
+  --accent: #b23a16;
+  --accent-hover: #962f10;
+  --accent-tint: rgba(178, 58, 22, 0.1);
+  --accent-glow: rgba(178, 58, 22, 0.08);
+  --btn-primary-bg: #111317;
+  --btn-primary-ink: #f5f2eb;
+  --btn-primary-hover-bg: #b23a16;
+  --btn-primary-hover-ink: #ffffff;
+  --selection-bg: #b23a16;
+  --selection-ink: #ffffff;
+
+  /* Product Chapter Accents (Strictly within Light Polarity) */
+  --dc-bg: #edf4f2;
+  --dc-surface: #e1ece9;
+  --dc-surface-hover: #d7e6e2;
+  --dc-accent: #0c6e5b;
+  --dc-accent-hover: #095949;
+  --dc-glow: rgba(12, 110, 91, 0.08);
+  --dc-btn-bg: #0c6e5b;
+  --dc-btn-ink: #ffffff;
+  --dc-node-bg: rgba(12, 110, 91, 0.075);
+  --dc-node-hover: rgba(12, 110, 91, 0.13);
+
+  --pointly-bg: #eef2f7;
+  --pointly-surface: #e1e8f2;
+  --pointly-plate: rgba(29, 78, 216, 0.05);
+  --pointly-accent: #1d4ed8;
+  --pointly-glow: rgba(29, 78, 216, 0.075);
+  --pointly-btn-bg: #1d4ed8;
+  --pointly-btn-hover: #1e40af;
+  --pointly-btn-ink: #ffffff;
+
+  --studio-bg: #f0ece4;
+  --studio-surface: #e5dfd4;
+  --studio-glow: rgba(178, 58, 22, 0.07);
+
+  /* Architectural Depth, Frames & Device Chassis */
+  --shadow-frame: 0 26px 56px -22px rgba(17, 19, 23, 0.18), 0 8px 20px -10px rgba(17, 19, 23, 0.1);
+  --shadow-frame-hover: 0 34px 68px -20px rgba(17, 19, 23, 0.24), 0 12px 24px -10px rgba(17, 19, 23, 0.13);
+  --shadow-header: 0 10px 28px -18px rgba(17, 19, 23, 0.16);
+  --frame-bg: #ffffff;
+  --device-chassis: #dfdbd2;
+  --device-rim: rgba(17, 19, 23, 0.14);
+  --backdrop-scrim: rgba(17, 19, 23, 0.72);
+  --scrollbar-thumb: rgba(17, 19, 23, 0.32);
+}
+
+/* Scoped chapter accent propagation for scroll-spy & progress hairline */
+:root[data-chapter="doctorchart"] {
+  --active-chapter-accent: var(--dc-accent);
+}
+
+:root[data-chapter="pointly"] {
+  --active-chapter-accent: var(--pointly-accent);
+}

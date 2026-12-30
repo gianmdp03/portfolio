@@ -1,0 +1,227 @@
+---
+import { CONTACT_LINKS, SITE_META } from '../data/portfolio';
+import Icon from './Icon.astro';
+---
+
+<footer id="contacto" class="section-band contact-footer">
+  <div class="container">
+    <div class="contact-top" data-reveal>
+      <div class="contact-cta-col">
+        <h2 class="contact-heading">
+          Conversemos sobre sistemas en producción o tu próximo proyecto.
+        </h2>
+        <p class="contact-lead">
+          Abierto a oportunidades remotas como Full-Stack, Backend o Frontend Engineer, entrevistas técnicas con recorrido de arquitectura de Bycode y consultas para desarrollos a medida.
+        </p>
+
+        <div class="action-row contact-actions">
+          <a class="btn btn-primary" href={`mailto:${SITE_META.email}`}>
+            <Icon name="mail" />
+            <span class="wrap-anywhere" translate="no">{SITE_META.email}</span>
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-tonal copy-btn"
+            data-copy-email={SITE_META.email}
+            data-copied="false"
+            hidden
+          >
+            <Icon name="copy" class="icon-copy" />
+            <Icon name="check" class="icon-check" />
+            <span class="label-copy">Copiar correo</span>
+            <span class="label-copied">Copiado</span>
+          </button>
+        </div>
+
+        <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+      </div>
+
+      <nav class="contact-links-col" aria-label="Enlaces públicos verificados">
+        <h3 class="links-heading">Enlaces verificados</h3>
+        <ul class="links-list">
+          {CONTACT_LINKS.map((item) => (
+            <li>
+              <a
+                class="dir-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="dir-link-label wrap-anywhere">{item.label}</span>
+                <Icon name="arrow-up-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="colophon">
+      <p>{SITE_META.author} · {SITE_META.location}</p>
+      <p>Sitio estático en <span translate="no">Astro</span> · Sin trackers ni dependencias de servidor.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact-footer {
+    background-color: var(--bg-alt);
+    background-image: radial-gradient(ellipse 58% 48% at 22% 0%, var(--accent-glow), transparent 74%);
+    color: var(--ink);
+    padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .contact-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .contact-cta-col {
+    min-width: 0;
+  }
+
+  .contact-heading {
+    font-size: var(--text-2xl);
+    color: var(--ink);
+    max-width: 18ch;
+  }
+
+  .contact-lead {
+    margin-top: 1.15rem;
+    font-size: var(--text-md);
+    color: var(--ink-secondary);
+    line-height: 1.62;
+  }
+
+  .contact-actions {
+    margin-top: 1.75rem;
+  }
+
+  .copy-btn :global(.icon-check),
+  .copy-btn .label-copied {
+    display: none;
+  }
+
+  .copy-btn[data-copied="true"] {
+    background-color: var(--accent-tint);
+    color: var(--accent);
+  }
+
+  .copy-btn[data-copied="true"] :global(.icon-copy),
+  .copy-btn[data-copied="true"] .label-copy {
+    display: none;
+  }
+
+  .copy-btn[data-copied="true"] :global(.icon-check),
+  .copy-btn[data-copied="true"] .label-copied {
+    display: inline-block;
+  }
+
+  .copy-status {
+    margin-top: 0.65rem;
+    min-height: 1.4rem;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .contact-links-col {
+    min-width: 0;
+  }
+
+  .links-heading {
+    font-size: 1rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+  }
+
+  .links-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .dir-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.1rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .dir-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1.5px;
+    background-color: var(--accent);
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    transition: transform var(--dur-med) var(--ease-out-expo);
+    pointer-events: none;
+  }
+
+  .dir-link-label {
+    transition: transform var(--dur-fast) var(--ease-out-expo);
+  }
+
+  .dir-link :global(.ui-icon) {
+    color: var(--ink-muted);
+  }
+
+  .dir-link:hover,
+  .dir-link:focus-visible {
+    color: var(--accent);
+  }
+
+  .dir-link:hover::after,
+  .dir-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .dir-link:hover .dir-link-label {
+    transform: translateX(4px);
+  }
+
+  .dir-link:hover :global(.ui-icon) {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  .colophon {
+    margin-top: clamp(3rem, 6vw, 4.75rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .colophon p {
+    max-width: none;
+  }
+
+  @media (min-width: 56rem) {
+    .contact-top {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+  }
+</style>

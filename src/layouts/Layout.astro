@@ -1,0 +1,361 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { SITE_META } from '../data/portfolio';
+import Icon from '../components/Icon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE_META.title, description = SITE_META.description } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const ogImageUrl = Astro.site ? new URL(`${baseUrl}og-preview.png`, Astro.site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1014" id="meta-theme-color" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_META.author} />
+    <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Sync theme before first paint (dark by default, light only when persisted) + reveal capability -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gc-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f2eb' : '#0e1014');
+        } catch (e) {}
+
+        if (
+          typeof window !== 'undefined' &&
+          'IntersectionObserver' in window &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('js-enabled');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
+    <slot />
+
+    <!-- Native Top-Layer Specimen Inspector (<dialog>, zero library, @starting-style) -->
+    <dialog
+      id="specimen-dialog"
+      class="specimen-dialog"
+      aria-labelledby="specimen-dialog-title"
+      data-specimen-dialog
+    >
+      <div class="specimen-dialog-bar">
+        <span id="specimen-dialog-title" class="specimen-dialog-title" data-specimen-title></span>
+        <button
+          type="button"
+          class="btn btn-tonal specimen-dialog-close"
+          data-specimen-close
+          aria-label="Cerrar vista ampliada"
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+      <div class="specimen-dialog-stage" data-specimen-stage></div>
+      <p class="specimen-dialog-caption" data-specimen-caption></p>
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1) Theme toggle (dark default <-> full light mode, snapped cleanly per DESIGN.md)
+      const metaTheme = document.getElementById('meta-theme-color');
+      const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
+
+      const syncThemeUi = (theme: 'dark' | 'light') => {
+        root.setAttribute('data-theme', theme);
+        if (metaTheme) {
+          metaTheme.setAttribute('content', theme === 'light' ? '#f5f2eb' : '#0e1014');
+        }
+        const nextLabel = theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+        for (const btn of themeButtons) {
+          btn.hidden = false;
+          btn.setAttribute('aria-label', nextLabel);
+          btn.setAttribute('title', nextLabel);
+          btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+          const textEl = btn.querySelector('[data-theme-label]');
+          if (textEl) {
+            textEl.textContent = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+          }
+        }
+      };
+
+      const initialTheme: 'dark' | 'light' =
+        root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      syncThemeUi(initialTheme);
+
+      for (const btn of themeButtons) {
+        btn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+          const next: 'dark' | 'light' = current === 'dark' ? 'light' : 'dark';
+          syncThemeUi(next);
+          if (!reducedMotion) {
+            btn.classList.remove('is-spinning');
+            void btn.offsetWidth;
+            btn.classList.add('is-spinning');
+          }
+          try {
+            localStorage.setItem('gc-theme', next);
+          } catch {
+            // Ignore storage restrictions
+          }
+        });
+      }
+
+      // 2) Zero-scroll-listener Header Elevation Sentinel
+      const header = document.querySelector<HTMLElement>('[data-site-header]');
+      const sentinel = document.querySelector<HTMLElement>('[data-scroll-sentinel]');
+      if (header && sentinel && 'IntersectionObserver' in window) {
+        const headerIo = new IntersectionObserver(
+          ([entry]) => {
+            header.dataset.scrolled = entry.isIntersecting ? 'false' : 'true';
+          },
+          { threshold: 0 }
+        );
+        headerIo.observe(sentinel);
+      }
+
+      // 3) Lightweight Chapter Scroll-Spy (updates aria-current & chapter progress accent)
+      const chapterSections = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          'section#inicio, section#bycode, section#doctorchart, section#pointly, section#bycode-studio, section#capacidades, footer#contacto'
+        )
+      );
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-target]'));
+
+      if (chapterSections.length > 0 && 'IntersectionObserver' in window) {
+        const visibleRatios = new Map<string, number>();
+
+        const applyActiveChapter = (id: string) => {
+          if (id === 'doctorchart' || id === 'pointly') {
+            root.setAttribute('data-chapter', id);
+          } else {
+            root.removeAttribute('data-chapter');
+          }
+
+          for (const link of navLinks) {
+            if (link.dataset.navTarget === id) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          }
+        };
+
+        const spyIo = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              const id = (entry.target as HTMLElement).id;
+              if (entry.isIntersecting) {
+                visibleRatios.set(id, entry.intersectionRatio);
+              } else {
+                visibleRatios.delete(id);
+              }
+            }
+
+            if (visibleRatios.size > 0) {
+              let bestId = '';
+              let bestScore = -1;
+              for (const [id, ratio] of visibleRatios.entries()) {
+                if (ratio > bestScore) {
+                  bestScore = ratio;
+                  bestId = id;
+                }
+              }
+              if (bestId) applyActiveChapter(bestId);
+            }
+          },
+          { rootMargin: '-22% 0px -48% 0px', threshold: [0, 0.15, 0.4, 0.7] }
+        );
+
+        chapterSections.forEach((sec) => spyIo.observe(sec));
+      }
+
+      // 4) Single reusable IntersectionObserver for gentle section & staggered reveals
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (!reducedMotion && 'IntersectionObserver' in window && revealEls.length > 0) {
+        const markVisible = (el: HTMLElement) => {
+          el.setAttribute('data-reveal', 'visible');
+        };
+
+        const io = new IntersectionObserver(
+          (entries, observer) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+                markVisible(entry.target);
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '110px 0px 110px 0px', threshold: 0.01 }
+        );
+
+        const viewportCut = window.innerHeight * 1.1;
+        for (const el of revealEls) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= viewportCut) {
+            markVisible(el);
+          } else {
+            el.setAttribute('data-reveal', 'pending');
+            io.observe(el);
+          }
+        }
+
+        const revealAllAbove = () => {
+          const cut = window.innerHeight * 1.2;
+          for (const el of revealEls) {
+            if (el.getAttribute('data-reveal') === 'pending' && el.getBoundingClientRect().top <= cut) {
+              markVisible(el);
+              io.unobserve(el);
+            }
+          }
+        };
+        window.addEventListener('hashchange', () => window.requestAnimationFrame(revealAllAbove), {
+          passive: true,
+        });
+      } else {
+        revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+      }
+
+      // 5) Enhance native <details> mobile nav so Escape and anchor clicks close it cleanly
+      const navDetails = document.querySelector<HTMLDetailsElement>('[data-mobile-nav]');
+      if (navDetails) {
+        const closeNav = () => {
+          if (navDetails.open) navDetails.open = false;
+        };
+        navDetails.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeNav);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && navDetails.open) {
+            closeNav();
+            const summary = navDetails.querySelector('summary');
+            if (summary instanceof HTMLElement) summary.focus();
+          }
+        });
+        document.addEventListener('click', (event) => {
+          if (navDetails.open && event.target instanceof Node && !navDetails.contains(event.target)) {
+            closeNav();
+          }
+        });
+      }
+
+      // 6) Native <dialog> Specimen Inspector (zero-dependency lightbox for product captures)
+      const specimenDialog = document.querySelector<HTMLDialogElement>('[data-specimen-dialog]');
+      const specimenTitle = document.querySelector<HTMLElement>('[data-specimen-title]');
+      const specimenStage = document.querySelector<HTMLElement>('[data-specimen-stage]');
+      const specimenCaption = document.querySelector<HTMLElement>('[data-specimen-caption]');
+      const specimenClose = document.querySelector<HTMLButtonElement>('[data-specimen-close]');
+      const specimenTriggers = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-specimen-trigger]')
+      );
+
+      if (specimenDialog && specimenStage && specimenTitle && specimenCaption && specimenTriggers.length > 0) {
+        let lastTrigger: HTMLButtonElement | null = null;
+
+        for (const trigger of specimenTriggers) {
+          trigger.addEventListener('click', () => {
+            const img = trigger.querySelector('img');
+            if (!img) return;
+            lastTrigger = trigger;
+            const src = img.currentSrc || img.src;
+            const previewImg = document.createElement('img');
+            previewImg.src = src;
+            previewImg.alt = img.alt;
+            previewImg.decoding = 'async';
+            specimenStage.replaceChildren(previewImg);
+            specimenTitle.textContent = trigger.dataset.specimenTitle ?? img.alt;
+            specimenCaption.textContent = trigger.dataset.specimenCaption ?? '';
+            specimenDialog.showModal();
+          });
+        }
+
+        specimenClose?.addEventListener('click', () => specimenDialog.close());
+
+        specimenDialog.addEventListener('click', (event) => {
+          if (event.target === specimenDialog) {
+            specimenDialog.close();
+          }
+        });
+
+        specimenDialog.addEventListener('close', () => {
+          specimenStage.replaceChildren();
+          if (lastTrigger) {
+            lastTrigger.focus();
+            lastTrigger = null;
+          }
+        });
+      }
+
+      // 7) Progressive-enhancement copy-email button
+      const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+      const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
+      if (copyBtn && copyStatus && navigator.clipboard) {
+        copyBtn.hidden = false;
+        let timer: number | undefined;
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.copyEmail ?? '';
+          try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.dataset.copied = 'true';
+            copyStatus.textContent = 'Correo copiado al portapapeles.';
+          } catch {
+            copyStatus.textContent = `Podés escribir directamente a ${email}.`;
+          }
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            copyBtn.dataset.copied = 'false';
+            copyStatus.textContent = '';
+          }, 3200);
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .scroll-sentinel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+</style>

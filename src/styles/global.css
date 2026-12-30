@@ -1,0 +1,719 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.25rem);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  caret-color: var(--accent);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: var(--text-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-ink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: rgba(240, 125, 86, 0.16);
+}
+
+section[id],
+footer[id],
+div[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Unified focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.chapter-dc :focus-visible {
+  outline-color: var(--dc-accent);
+}
+
+.chapter-pointly :focus-visible {
+  outline-color: var(--pointly-accent);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: var(--z-skip);
+  padding: 0.75rem 1.1rem;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Layout primitives — container uses padding-inline ONLY so vertical rhythm stays untouched */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-band {
+  position: relative;
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--rule);
+  isolation: isolate;
+}
+
+.tech-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Borderless tonal buttons & CTAs (Zero harsh 1px wireframe borders per craft-floor) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn:hover .icon-arrow {
+  transform: translateX(3px);
+}
+
+.btn:hover .icon-ext {
+  transform: translate(2px, -2px);
+}
+
+.btn:hover .icon-download {
+  transform: translateY(2px);
+}
+
+.btn:hover .icon-down {
+  transform: translateY(2px);
+}
+
+/* Unified theme-aware button variants */
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-ink);
+}
+
+.btn-tonal {
+  background-color: var(--surface-tint);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--specular);
+}
+
+.btn-tonal:hover {
+  background-color: var(--surface-tint-hover);
+}
+
+.btn-tonal:active {
+  background-color: var(--surface-tint-active);
+}
+
+/* Scoped product primary buttons (adapt cleanly across dark & light modes) */
+.btn-dc-primary {
+  background-color: var(--dc-btn-bg);
+  color: var(--dc-btn-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.btn-dc-primary:hover {
+  background-color: var(--dc-accent-hover);
+  color: var(--dc-btn-ink);
+}
+
+.btn-pointly-primary {
+  background-color: var(--pointly-btn-bg);
+  color: var(--pointly-btn-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.btn-pointly-primary:hover {
+  background-color: var(--pointly-btn-hover);
+  color: var(--pointly-btn-ink);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Authentic Product Screenshot Frames & Interactive Specimen Inspection */
+.capture-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Accessible button wrapper for inspectable captures — child carries hover motion so pointer target never shifts */
+.capture-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: zoom-in;
+  touch-action: manipulation;
+  border-radius: var(--radius-md);
+}
+
+.capture-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--frame-bg);
+  box-shadow: var(--shadow-frame);
+  transition:
+    transform var(--dur-med) var(--ease-out-expo),
+    box-shadow var(--dur-med) var(--ease-out-expo);
+}
+
+/* Subtle top specular light catch on every authentic capture frame */
+.capture-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--specular);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.capture-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.capture-zoom-cue {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(14, 16, 20, 0.84);
+  color: #f3f1ec;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.5);
+  transition:
+    opacity var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .capture-trigger:hover .capture-frame {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-frame-hover);
+  }
+
+  .capture-trigger:hover .capture-zoom-cue {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 60ms;
+  }
+}
+
+.capture-trigger:focus-visible .capture-zoom-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.capture-trigger:active .capture-frame {
+  transform: translateY(0) scale(0.992);
+}
+
+/* Minimalist industrial hardware bezel for authentic mobile captures */
+.device-frame {
+  border-radius: var(--radius-device);
+  padding: 0.5rem;
+  background-color: var(--device-chassis);
+  box-shadow:
+    inset 0 1px 0 var(--specular),
+    var(--shadow-frame);
+}
+
+.device-frame::after {
+  box-shadow: inset 0 0 0 1px var(--device-rim);
+}
+
+.device-frame picture,
+.device-frame img {
+  border-radius: calc(var(--radius-device) - 0.4rem);
+  overflow: hidden;
+}
+
+.capture-caption {
+  margin-top: 0.8rem;
+  font-size: var(--text-xs);
+  line-height: 1.48;
+  color: var(--ink-muted);
+  max-width: none;
+}
+
+/* Interactive Architectural Top-Rule Sweep (pure CSS compositor-only transform) */
+.rule-card {
+  position: relative;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.rule-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--rule-accent, var(--accent));
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  transition: transform var(--dur-med) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .rule-card:hover::before,
+  .rule-card:focus-within::before {
+    transform: scaleX(1);
+  }
+}
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native HTML <dialog> Specimen Inspector (Zero external library, Top Layer, @starting-style) */
+.specimen-dialog {
+  width: min(92vw, 76rem);
+  max-width: none;
+  max-height: 92svh;
+  padding: 0;
+  margin: auto;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 var(--specular),
+    0 36px 96px -24px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity var(--dur-med) var(--ease-out-expo),
+    transform var(--dur-med) var(--ease-out-expo),
+    overlay var(--dur-med) allow-discrete,
+    display var(--dur-med) allow-discrete;
+}
+
+.specimen-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .specimen-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+.specimen-dialog::backdrop {
+  background-color: var(--backdrop-scrim);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition:
+    opacity var(--dur-med) var(--ease-out-expo),
+    overlay var(--dur-med) allow-discrete,
+    display var(--dur-med) allow-discrete;
+}
+
+.specimen-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .specimen-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.specimen-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--surface);
+}
+
+.specimen-dialog-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.specimen-dialog-close {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.specimen-dialog-stage {
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background-color: var(--bg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.specimen-dialog-stage img {
+  max-width: 100%;
+  max-height: 70svh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-frame);
+}
+
+.specimen-dialog-caption {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  background-color: var(--surface);
+  max-width: none;
+}
+
+/* Scroll reading progress hairline (chapter-accented, 100% CSS) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background-color: var(--active-chapter-accent);
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+      z-index: calc(var(--z-header) + 5);
+      pointer-events: none;
+      animation: scroll-progress-grow linear both;
+      animation-timeline: scroll(root block);
+      transition: background-color var(--dur-med) ease;
+    }
+
+    @keyframes scroll-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+/* Progressive-enhancement subtle physical settle (always readable — zero hidden blank sections) */
+.js-enabled [data-reveal="pending"] {
+  transform: translateY(16px);
+}
+
+[data-reveal] {
+  transition: transform var(--dur-slow) var(--ease-out-expo) calc(var(--stagger, 0) * 45ms);
+}
+
+[data-reveal="visible"] {
+  transform: translateY(0);
+}
+
+/* Pure-CSS Authored Hero Entrance Choreography (compositor-only, zero JS, zero CLS) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gcMaskRise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0% 0);
+    }
+  }
+
+  @keyframes gcFadeLift {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gcSpecimenArrive {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .gc-mask-1 {
+    display: block;
+    animation: gcMaskRise 640ms var(--ease-out-expo) 40ms both;
+  }
+
+  .gc-mask-2 {
+    display: block;
+    animation: gcMaskRise 680ms var(--ease-out-expo) 130ms both;
+  }
+
+  .gc-lift-1 {
+    animation: gcFadeLift 560ms var(--ease-out-expo) 220ms both;
+  }
+
+  .gc-lift-2 {
+    animation: gcFadeLift 580ms var(--ease-out-expo) 290ms both;
+  }
+
+  .gc-lift-3 {
+    animation: gcFadeLift 600ms var(--ease-out-expo) 360ms both;
+  }
+
+  .gc-lift-4 {
+    animation: gcFadeLift 620ms var(--ease-out-expo) 430ms both;
+  }
+
+  .gc-specimen-in {
+    animation: gcSpecimenArrive 760ms var(--ease-out-expo) 160ms both;
+  }
+}
+
+/* Progressive CSS Scroll-Driven View Animations — zero JS, always 100% visible if unsupported */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes gcMediaUnveil {
+      from {
+        transform: scale(0.976) translateY(14px);
+      }
+      to {
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes gcApertureUnveil {
+      from {
+        clip-path: inset(2.2% 1.6% 2.2% 1.6% round 16px);
+        transform: scale(1.022);
+      }
+      to {
+        clip-path: inset(0% 0% 0% 0% round 12px);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes gcDeviceFloat {
+      from {
+        transform: translateY(18px);
+      }
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .scroll-unveil {
+      animation: gcMediaUnveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .scroll-aperture {
+      animation: gcApertureUnveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    @media (min-width: 56rem) {
+      .scroll-device-depth {
+        animation: gcDeviceFloat linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 95%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-enabled [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .specimen-dialog,
+  .specimen-dialog::backdrop {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

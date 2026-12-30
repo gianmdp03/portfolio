@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T00:58:00Z",
+  "title": "Design System: Gianluca Castorina Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "accent-copper": {
+        "role": "primary",
+        "displayName": "Architectural Terracotta Copper",
+        "canonical": "#b23a16",
+        "tonalRamp": ["#2d0c04", "#541808", "#7d260e", "#962f10", "#b23a16", "#d45a33", "#f0997b", "#fbe8e1"]
+      },
+      "accent-copper-on-dark": {
+        "role": "primary",
+        "displayName": "Luminous Copper",
+        "canonical": "#f07d56",
+        "tonalRamp": ["#3a1509", "#692813", "#9b3d1e", "#c9542e", "#f07d56", "#f59d7e", "#fac5b2", "#fdebe4"]
+      },
+      "surface-paper": {
+        "role": "neutral",
+        "displayName": "Warm Architectural Paper",
+        "canonical": "#f4f1ea",
+        "tonalRamp": ["#24221d", "#45423a", "#6e6a5f", "#9b968a", "#c7c2b6", "#e0dbd0", "#ece7dc", "#f4f1ea"]
+      },
+      "surface-carbon": {
+        "role": "neutral",
+        "displayName": "Deep Carbon Ink",
+        "canonical": "#111317",
+        "tonalRamp": ["#090a0d", "#111317", "#191c22", "#262a33", "#3e424b", "#595e69", "#9b9991", "#f4f1ea"]
+      },
+      "doctorchart-accent": {
+        "role": "secondary",
+        "displayName": "Clinical Mint",
+        "canonical": "#5fe0c1",
+        "tonalRamp": ["#08201b", "#0f3d33", "#186353", "#249078", "#3cb99e", "#5fe0c1", "#98ecd7", "#dcf8f1"]
+      },
+      "pointly-accent": {
+        "role": "secondary",
+        "displayName": "Pointly Cobalt",
+        "canonical": "#1d4ed8",
+        "tonalRamp": ["#0b1b4d", "#132d7d", "#1a3eb0", "#1d4ed8", "#3b6ef0", "#7399f7", "#b5cbfc", "#e8effe"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero thesis H1 only." },
+      "headline": { "displayName": "Headline", "purpose": "Chapter H2 titles without eyebrow kickers." },
+      "body": { "displayName": "Body", "purpose": "Long-form narrative copy capped at 65ch." },
+      "technical": { "displayName": "Technical", "purpose": "Verified stack specs and architecture nodes." }
+    },
+    "shadows": [
+      { "name": "frame-light", "value": "0 24px 54px -22px rgba(17, 19, 23, 0.22), 0 8px 18px -10px rgba(17, 19, 23, 0.12)", "purpose": "Ambient lift under product screenshots on light paper surfaces." },
+      { "name": "frame-dark", "value": "0 28px 64px -24px rgba(0, 0, 0, 0.62), 0 8px 20px -10px rgba(0, 0, 0, 0.38)", "purpose": "Deep ambient separation for product screenshots on carbon and obsidian plates." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hero settle, progressive section reveals, and directional icon hover shifts." },
+      { "name": "dur-fast", "value": "160ms", "purpose": "Control hover, press feedback, and link transitions." },
+      { "name": "dur-slow", "value": "620ms", "purpose": "Below-fold progressive reveal transitions (bypassed under prefers-reduced-motion)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "44rem" },
+      { "name": "md", "value": "56rem" },
+      { "name": "lg", "value": "64rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button (Paper)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary CTA on warm paper surfaces; shifts to copper on hover with borderless geometry.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#bycode\">Explorar productos</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 0; border-radius: 6px; background: #111317; color: #f4f1ea; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #b23a16; color: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid #b23a16; outline-offset: 3px; }"
+    },
+    {
+      "name": "Borderless Tonal Button (Dark)",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Secondary action on dark carbon/studio bands using subtle tonal lift with zero wireframe borders.",
+      "html": "<a class=\"ds-btn-tonal-dark\" href=\"#\">Arquitectura en GitHub</a>",
+      "css": ".ds-btn-tonal-dark { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 0; border-radius: 6px; background: rgba(244, 241, 234, 0.08); color: #f4f1ea; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color 160ms ease; } .ds-btn-tonal-dark:hover { background: rgba(244, 241, 234, 0.14); } .ds-btn-tonal-dark:focus-visible { outline: 2px solid #f07d56; outline-offset: 3px; }"
+    },
+    {
+      "name": "DoctorChart Clinical Primary Button",
+      "kind": "button",
+      "refersTo": "button-doctorchart",
+      "description": "High-contrast clinical mint CTA scoped exclusively to the DoctorChart chapter.",
+      "html": "<a class=\"ds-btn-dc\" href=\"#\">Sitio oficial</a>",
+      "css": ".ds-btn-dc { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 0; border-radius: 6px; background: #5fe0c1; color: #08201b; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color 160ms ease; } .ds-btn-dc:hover { background: #79ebd0; } .ds-btn-dc:focus-visible { outline: 2px solid #5fe0c1; outline-offset: 3px; }"
+    },
+    {
+      "name": "Pointly Cobalt Primary Button",
+      "kind": "button",
+      "refersTo": "button-pointly",
+      "description": "Cobalt primary CTA scoped exclusively to the Pointly mineral-linen chapter.",
+      "html": "<a class=\"ds-btn-pointly\" href=\"#\">Sitio oficial</a>",
+      "css": ".ds-btn-pointly { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 0; border-radius: 6px; background: #1d4ed8; color: #ffffff; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color 160ms ease; } .ds-btn-pointly:hover { background: #1e40af; } .ds-btn-pointly:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Editorial Directory Link Row",
+      "kind": "nav",
+      "refersTo": "button-primary-dark",
+      "description": "Ruled full-width external link row used in the Contact verified-links index.",
+      "html": "<a class=\"ds-dir-link\" href=\"#\"><span>github.com/gianmdp03</span></a>",
+      "css": ".ds-dir-link { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 10px 0; border-bottom: 1px solid rgba(244, 241, 234, 0.14); color: #f4f1ea; font-size: 15px; font-weight: 500; text-decoration: none; transition: color 160ms ease; } .ds-dir-link:hover { color: #f07d56; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Engineering Monograph",
+    "overview": "This portfolio presents production software engineering as an authored editorial monograph rather than a SaaS dashboard or a generic dark developer template. It opens on warm architectural paper with dense carbon-ink display typography and transitions deliberately across dark carbon, clinical obsidian, cool mineral linen, and warm charcoal chapters so each product retains its own material presence inside a unified typographic grid.",
+    "keyCharacteristics": [
+      "Warm architectural paper opening contrasted against deep carbon-ink narrative chapters.",
+      "Borderless tonal interactive controls with high-contrast keyboard focus rings.",
+      "Self-hosted variable WOFF2 typography pairing an expressive editorial grotesk with a neutral reading sans and restrained technical monospace.",
+      "Authentic, build-time-optimized product screenshots (AVIF/WebP) with explicit aspect ratios and zero layout shift."
+    ],
+    "rules": [
+      { "name": "The Scoped Product Voice Rule", "body": "Product-specific accents (Clinical Mint, Pointly Cobalt) never leak outside their own chapters. Global navigation, hero, capabilities, and contact speak exclusively in paper, carbon, and copper.", "section": "colors" },
+      { "name": "The Zero-Eyebrow Rule", "body": "Headings never carry small uppercase pill kickers above them. Category context sits beside or beneath the heading in the editorial grid.", "section": "typography" }
+    ],
+    "dos": [
+      "Do keep every section readable and navigable with JavaScript disabled (progressive reveal only hides below-fold elements when IntersectionObserver is active).",
+      "Do use borderless tonal fills for secondary controls and reserve visible rings strictly for :focus-visible.",
+      "Do pair desktop captures with authentic 390px mobile captures where mobile UX is part of the product story."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers, decorative section numbers (01 / 02), gradient text, skill bars, logo clouds, or wireframe 1px button borders.",
+      "Don't mask horizontal overflow with overflow-x: hidden on html or body.",
+      "Don't introduce heavy animation libraries or client-side UI frameworks when native HTML/CSS and <1.5 KB TypeScript suffice."
+    ]
+  }
+}
