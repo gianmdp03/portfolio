@@ -1,7 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
 import doctorchartHero from '../assets/captures/doctorchart-hero.png';
-import { SITE_META } from '../data/portfolio';
 import Icon from './Icon.astro';
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -46,9 +45,9 @@ const cvHref = `${baseUrl}cv-gianluca-castorina.pdf`;
           <span>Descargar CV</span>
           <Icon name="download" />
         </a>
-        <a class="hero-inline-link" href={`mailto:${SITE_META.email}`}>
-          <span>Contacto directo</span>
-          <Icon name="arrow-right" />
+        <a class="hero-inline-link" href="#contacto">
+          <span>Contacto</span>
+          <Icon name="arrow-down" />
         </a>
       </div>
 
@@ -210,8 +209,8 @@ const cvHref = `${baseUrl}cv-gianluca-castorina.pdf`;
     color: var(--accent-hover);
   }
 
-  .hero-inline-link:hover :global(.icon-arrow) {
-    transform: translateX(3px);
+  .hero-inline-link:hover :global(.icon-down) {
+    transform: translateY(3px);
   }
 
   .hero-ledger {
